@@ -93,7 +93,7 @@ def main():
     if "--lint" in sys.argv:
         return
 
-    repo = os.environ.get("GITHUB_REPOSITORY", "Droidspaces/Droidspaces-rootfs-builder")
+    repo = os.environ.get("GITHUB_REPOSITORY", "natsumerinchan/Droidspaces-OpenWrt-rootfs-builder")
     release = fetch_latest_release(repo)
     print(f"Release: {release.get('tag_name')} ({len(release.get('assets', []))} assets)")
 

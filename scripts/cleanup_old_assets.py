@@ -24,7 +24,7 @@ def run_command(cmd):
         return MockCompletedProcess(127, "", f"Executable not found: {cmd[0]}")
 
 def get_repo():
-    return os.environ.get("GITHUB_REPOSITORY", "Droidspaces/Droidspaces-rootfs-builder")
+    return os.environ.get("GITHUB_REPOSITORY", "natsumerinchan/Droidspaces-OpenWrt-rootfs-builder")
 
 def delete_tag_remote(tag):
     repo = get_repo()

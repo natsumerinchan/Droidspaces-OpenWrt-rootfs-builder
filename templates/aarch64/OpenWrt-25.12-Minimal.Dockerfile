@@ -23,6 +23,9 @@ FROM --platform=linux/aarch64_generic openwrt/rootfs:armsr-armv8-${OPENWRT_VERSI
 FROM scratch AS customizer
 COPY --from=owrt / /
 
+ARG MAIN_GATEWAY
+ARG SECONDARY_GATEWAY
+
 RUN <<EOF_RUN
 set -e
 mkdir -p /var/lock /var/run /tmp
@@ -54,10 +57,10 @@ config interface 'loopback'
 config interface 'lan'
 	option device 'eth0'
 	option proto 'static'
-	option ipaddr '192.168.1.10'
+	option ipaddr '${SECONDARY_GATEWAY}'
 	option netmask '255.255.255.0'
-	option gateway '192.168.1.1'
-	list dns '192.168.1.1'
+	option gateway '${MAIN_GATEWAY}'
+	list dns '${MAIN_GATEWAY}'
 
 config interface 'lan6'
 	option device 'eth0'

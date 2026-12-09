@@ -39,7 +39,7 @@ grep -q '^aid_inet:'      /etc/group || echo 'aid_inet:x:3003:root'      >> /etc
 grep -q '^aid_net_raw:'   /etc/group || echo 'aid_net_raw:x:3004:root'   >> /etc/group
 grep -q '^aid_net_admin:' /etc/group || echo 'aid_net_admin:x:3005:root' >> /etc/group
 
-opkg install shadow-utils
+opkg install shadow shadow-utils
 usermod -a -G aid_inet,aid_net_raw,aid_net_admin root || true
 
 # ---------------------------------------------------------------------------

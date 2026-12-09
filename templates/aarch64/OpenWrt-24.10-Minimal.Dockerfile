@@ -14,6 +14,8 @@
 #     manually to the Secondary Gateway's link-local address) for IPv6 to be proxied.
 
 ARG OPENWRT_VERSION=24.10.7
+ARG MAIN_GATEWAY
+ARG SECONDARY_GATEWAY
 
 # Stage 1: official ARM64 rootfs as a file source (non-standard platform tag, no RUN here)
 FROM --platform=linux/aarch64_generic openwrt/rootfs:armsr-armv8-${OPENWRT_VERSION} AS owrt
@@ -53,10 +55,10 @@ config interface 'loopback'
 config interface 'lan'
 	option device 'eth0'
 	option proto 'static'
-	option ipaddr '192.168.1.10'
+	option ipaddr '${SECONDARY_GATEWAY}'
 	option netmask '255.255.255.0'
-	option gateway '192.168.1.1'
-	list dns '192.168.1.1'
+	option gateway '${MAIN_GATEWAY}'
+	list dns '${MAIN_GATEWAY}'
 
 config interface 'lan6'
 	option device 'eth0'

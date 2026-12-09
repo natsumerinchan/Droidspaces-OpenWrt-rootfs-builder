@@ -1,28 +1,28 @@
 [
   {
     "author": "Droidspaces developers",
-    "name": "OpenWrt 24.10 - Minimal (iptables-legacy)",
+    "name": "OpenWrt 24.10 - Macvlan Secondary Gateway (nftables)",
     "distro": "OpenWrt",
-    "description": "Minimal OpenWrt 24.10 router rootfs built for Android kernels: nftables/fw4 stripped out in favor of iptables-legacy + fw3, with full firewall (NAT, zones, masquerade) working. Tuned for VirtualAP's managed-hotspot (container) mode, and serves Droidspaces gateway-mode clients on eth1 and USB Arsenal's gateway mode on usb0 out of the box.",
+    "description": "Minimal OpenWrt 24.10 Secondary Gateway for Droidspaces macvlan mode, with IPv6 proxying. Joins the upstream LAN as a peer (static 192.168.1.10). DHCPv4/DHCPv6 disabled; RA enabled with ra_default=2 so the Secondary Gateway advertises itself as the IPv6 default gateway while clients keep their main-router SLAAC addresses. IPv6 is forwarded, not NAT'd. FW4 + Nftables. No debugfs mount.",
     "architecture": "aarch64",
     "file": "OpenWrt-24.10-Minimal",
-    "download_url": "https://github.com/Droidspaces/Droidspaces-rootfs-builder/releases/download/v20261129-062727/OpenWrt-24.10-Minimal-Droidspaces-rootfs-aarch64-20261129-v20261129-062727.tar.xz",
-    "sha256": "be6ceec5f217be19dcc39533587261f069ab81ce71bcf8fc696a08993505c8be",
-    "size_bytes": 3002844,
-    "version": "v20261129-062727",
-    "build_date": "20261129"
+    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261209-021955/OpenWrt-24.10-Minimal-Droidspaces-rootfs-aarch64-20261209-v20261209-021955.tar.xz",
+    "sha256": "3224f93958a78069b16c2fbdced661d5a545de9f1dd0d6bd5b0a46f9df168237",
+    "size_bytes": 4384008,
+    "version": "v20261209-021955",
+    "build_date": "20261209"
   },
   {
     "author": "Droidspaces developers",
-    "name": "OpenWrt 24.10 - Minimal (iptables-legacy)",
+    "name": "OpenWrt 25.12 - Macvlan Secondary Gateway (nftables)",
     "distro": "OpenWrt",
-    "description": "Minimal OpenWrt 24.10 router rootfs built for Android kernels: nftables/fw4 stripped out in favor of iptables-legacy + fw3, with full firewall (NAT, zones, masquerade) working. Tuned for VirtualAP's managed-hotspot (container) mode, and serves Droidspaces gateway-mode clients on eth1 and USB Arsenal's gateway mode on usb0 out of the box.",
-    "architecture": "armhf",
-    "file": "OpenWrt-24.10-Minimal",
-    "download_url": "https://github.com/Droidspaces/Droidspaces-rootfs-builder/releases/download/v20261129-062727/OpenWrt-24.10-Minimal-Droidspaces-rootfs-armhf-20261129-v20261129-062727.tar.xz",
-    "sha256": "3590bbbc35fb1e6337f66b189cb3803585e3482fdaf0bc9a7b2bc2103bc8a645",
-    "size_bytes": 2742148,
-    "version": "v20261129-062727",
-    "build_date": "20261129"
+    "description": "Minimal OpenWrt 25.12 Secondary Gateway for Droidspaces macvlan mode, with IPv6 proxying. Joins the upstream LAN as a peer (static 192.168.1.10). DHCPv4/DHCPv6 disabled; RA enabled with ra_default=2 so the Secondary Gateway advertises itself as the IPv6 default gateway while clients keep their main-router SLAAC addresses. IPv6 is forwarded, not NAT'd. FW4 + Nftables. No debugfs mount.",
+    "architecture": "aarch64",
+    "file": "OpenWrt-25.12-Minimal",
+    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261209-021955/OpenWrt-25.12-Minimal-Droidspaces-rootfs-aarch64-20261209-v20261209-021955.tar.xz",
+    "sha256": "e27f8bf681929f17f38ce0f3ab0b0b823942f94d1eb1f81a7043787bcb9d74ed",
+    "size_bytes": 5659972,
+    "version": "v20261209-021955",
+    "build_date": "20261209"
   }
 ]

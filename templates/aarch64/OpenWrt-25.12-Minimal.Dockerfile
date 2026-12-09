@@ -23,6 +23,9 @@ FROM --platform=linux/aarch64_generic openwrt/rootfs:armsr-armv8-${OPENWRT_VERSI
 FROM scratch AS customizer
 COPY --from=owrt / /
 
+ARG MAIN_GATEWAY
+ARG SECONDARY_GATEWAY
+
 RUN <<EOF_RUN
 set -e
 mkdir -p /var/lock /var/run /tmp
@@ -54,10 +57,10 @@ config interface 'loopback'
 config interface 'lan'
 	option device 'eth0'
 	option proto 'static'
-	option ipaddr '192.168.1.10'
+	option ipaddr '__SECONDARY_GATEWAY__'
 	option netmask '255.255.255.0'
-	option gateway '192.168.1.1'
-	list dns '192.168.1.1'
+	option gateway '__MAIN_GATEWAY__'
+	list dns '__MAIN_GATEWAY__'
 
 config interface 'lan6'
 	option device 'eth0'
@@ -66,6 +69,17 @@ config interface 'lan6'
 	option reqprefix 'no'
 	option sourcefilter '0'
 NETEOF
+
+sed -i \
+  -e "s/__SECONDARY_GATEWAY__/${SECONDARY_GATEWAY}/g" \
+  -e "s/__MAIN_GATEWAY__/${MAIN_GATEWAY}/g" \
+  /etc/config/network
+
+# Verify substitution actually happened (visible in build logs).
+echo "--- /etc/config/network (after substitution) ---"
+grep -E "ipaddr|gateway|dns" /etc/config/network
+grep -q "__MAIN_GATEWAY__\|__SECONDARY_GATEWAY__" /etc/config/network \
+  && { echo "ERROR: placeholder substitution failed" >&2; exit 1; } || true
 
 # ---------------------------------------------------------------------------
 # DHCP / RA: DHCPv4 and DHCPv6 disabled; RA enabled to advertise this router

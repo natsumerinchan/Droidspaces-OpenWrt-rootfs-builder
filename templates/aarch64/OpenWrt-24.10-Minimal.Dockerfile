@@ -14,6 +14,8 @@
 #     manually to the Secondary Gateway's link-local address) for IPv6 to be proxied.
 
 ARG OPENWRT_VERSION=24.10.7
+ARG MAIN_GATEWAY
+ARG SECONDARY_GATEWAY
 
 # Stage 1: official ARM64 rootfs as a file source (non-standard platform tag, no RUN here)
 FROM --platform=linux/aarch64_generic openwrt/rootfs:armsr-armv8-${OPENWRT_VERSION} AS owrt
@@ -43,6 +45,9 @@ usermod -a -G aid_inet,aid_net_raw,aid_net_admin root || true
 # Network: single macvlan uplink, static IP on the upstream LAN.
 # Replace ipaddr/gateway/dns with values matching your LAN if different.
 # ---------------------------------------------------------------------------
+export MAIN_GATEWAY="${MAIN_GATEWAY}"
+export SECONDARY_GATEWAY="${SECONDARY_GATEWAY}"
+
 cat > /etc/config/network <<'NETEOF'
 config interface 'loopback'
 	option device 'lo'
@@ -53,10 +58,10 @@ config interface 'loopback'
 config interface 'lan'
 	option device 'eth0'
 	option proto 'static'
-	option ipaddr '192.168.1.10'
+	option ipaddr '${SECONDARY_GATEWAY}'
 	option netmask '255.255.255.0'
-	option gateway '192.168.1.1'
-	list dns '192.168.1.1'
+	option gateway '${MAIN_GATEWAY}'
+	list dns '${MAIN_GATEWAY}'
 
 config interface 'lan6'
 	option device 'eth0'

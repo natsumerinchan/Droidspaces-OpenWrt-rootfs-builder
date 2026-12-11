@@ -110,7 +110,7 @@ CLAIMEOF
 # ---------------------------------------------------------------------------
 cat > /etc/config/firewall <<'FWEOF'
 config defaults
-	option syn_flood '1'
+	option syn_flood '0'
 	option input 'ACCEPT'
 	option output 'ACCEPT'
 	option forward 'ACCEPT'
@@ -120,6 +120,8 @@ config zone
 	option input 'ACCEPT'
 	option output 'ACCEPT'
 	option forward 'ACCEPT'
+	option masq '1'
+	option mtu_fix '1'
 	list network 'lan'
 	list network 'lan6'
 

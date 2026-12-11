@@ -1,4 +1,4 @@
-# ImmortalWrt 24.10 minimal rootfs for Droidspaces macvlan Secondary Gateway mode.
+# ImmortalWrt 25.12 minimal rootfs for Droidspaces macvlan Secondary Gateway mode.
 #
 # MACVLAN Secondary Gateway MODE (IPv6 PROXYING ENABLED):
 #   - Container joins the upstream LAN (e.g. 192.168.1.0/24) via a macvlan
@@ -13,12 +13,14 @@
 #   - Clients must accept this router's RA (or have their IPv6 gateway set
 #     manually to the Secondary Gateway's link-local address) for IPv6 to be proxied.
 
-ARG IMMORTALWRT_VERSION=24.10.7
+ARG IMMORTALWRT_VERSION=25.12-SNAPSHOT
 
-# Stage 1: official ARM64 rootfs as a file source (non-standard platform tag, no RUN here)
-FROM --platform=linux/aarch64_generic immortalwrt/rootfs:armsr-armv8-openwrt-${IMMORTALWRT_VERSION} AS iwrt
+# Stage 1: include official ARM64 rootfs
+FROM scratch AS iwrt
+ARG IMMORTALWRT_VERSION
+ADD rootfs/immortalwrt/${IMMORTALWRT_VERSION}/rootfs.tar.gz /
 
-# Stage 2: customize on scratch (=build arch) so opkg below runs aarch64 binaries under QEMU
+# Stage 2: customize on scratch (=build arch) so apk below runs aarch64 binaries under QEMU
 FROM scratch AS customizer
 COPY --from=iwrt / /
 
@@ -28,18 +30,18 @@ ARG SECONDARY_GATEWAY
 RUN <<EOF_RUN
 set -e
 mkdir -p /var/lock /var/run /tmp
-opkg update
+apk update
 # firewall4 is kept(Required nf_tables in kernel)
-opkg install coreutils-base64 kmod-macvlan iptables-nft
-opkg install kmod-tun kmod-inet-diag kmod-nft-tproxy kmod-nf-tproxy ucode-mod-digest ip-full
-opkg install bash nano
+apk add coreutils-base64 kmod-macvlan iptables-nft
+apk add kmod-tun kmod-inet-diag kmod-nft-tproxy kmod-nf-tproxy ucode-mod-digest ip-full
+apk add bash nano
 
 # Android AID groups: root needs these or the kernel blocks AF_INET sockets
 grep -q '^aid_inet:'      /etc/group || echo 'aid_inet:x:3003:root'      >> /etc/group
 grep -q '^aid_net_raw:'   /etc/group || echo 'aid_net_raw:x:3004:root'   >> /etc/group
 grep -q '^aid_net_admin:' /etc/group || echo 'aid_net_admin:x:3005:root' >> /etc/group
 
-opkg install shadow shadow-utils
+apk add shadow shadow-utils
 usermod -a -G aid_inet,aid_net_raw,aid_net_admin root || true
 
 # ---------------------------------------------------------------------------
@@ -152,14 +154,13 @@ sed -i '/-t debugfs debugfs/d' /etc/init.d/boot
 if grep -q debugfs /etc/init.d/boot; then echo "debugfs mount still in /etc/init.d/boot"; exit 1; fi
 echo "ImmortalWrt macvlan Secondary Gateway (IPv6 proxy) built on $(date)" > /etc/droidspaces
 
-# Trim opkg lists; keep /tmp (resolv.conf symlink + tmpfs at runtime)
-rm -rf /var/opkg-lists/* 2>/dev/null || true
+rm -rf /var/cache/apk/* 2>/dev/null || true
 EOF_RUN
 
 # Stage 3: flatten to scratch for export
 FROM scratch AS export
-LABEL droidspaces.name="ImmortalWrt 24.10 - Macvlan Secondary Gateway (nftables)" \
+LABEL droidspaces.name="ImmortalWrt 25.12 - Macvlan Secondary Gateway (nftables)" \
       droidspaces.distro="ImmortalWrt" \
-      droidspaces.description="Minimal ImmortalWrt 24.10 Secondary Gateway for Droidspaces macvlan mode, with IPv6 proxying. Joins the upstream LAN as a peer (static 192.168.1.10). DHCPv4/DHCPv6 disabled; RA enabled with ra_default=2 so the Secondary Gateway advertises itself as the IPv6 default gateway while clients keep their main-router SLAAC addresses. IPv6 is forwarded, not NAT'd. FW4 + Nftables. No debugfs mount." \
+      droidspaces.description="Minimal ImmortalWrt 25.12 Secondary Gateway for Droidspaces macvlan mode, with IPv6 proxying. Joins the upstream LAN as a peer (static 192.168.1.10). DHCPv4/DHCPv6 disabled; RA enabled with ra_default=2 so the Secondary Gateway advertises itself as the IPv6 default gateway while clients keep their main-router SLAAC addresses. IPv6 is forwarded, not NAT'd. FW4 + Nftables. No debugfs mount." \
       droidspaces.author="Droidspaces developers"
 COPY --from=customizer / /

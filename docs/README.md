@@ -34,7 +34,8 @@
 ## 镜像来源
 
 - [openwrt/rootfs](https://hub.docker.com/r/openwrt/rootfs/tags)
-- [immortalwrt/rootfs](https://hub.docker.com/r/immortalwrt/rootfs/tags)
+- ~~[immortalwrt/rootfs](https://hub.docker.com/r/immortalwrt/rootfs/tags)~~
+- [immortalwrt.org](https://downloads.immortalwrt.org/releases/)
 
 ## Credits
 

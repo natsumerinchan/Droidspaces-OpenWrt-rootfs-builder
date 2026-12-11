@@ -15,8 +15,10 @@
 
 ARG IMMORTALWRT_VERSION=24.10.7
 
-# Stage 1: official ARM64 rootfs as a file source (non-standard platform tag, no RUN here)
-FROM --platform=linux/aarch64_generic immortalwrt/rootfs:armsr-armv8-openwrt-${IMMORTALWRT_VERSION} AS iwrt
+# Stage 1: include official ARM64 rootfs
+FROM scratch AS iwrt
+ARG IMMORTALWRT_VERSION
+ADD rootfs/immortalwrt/${IMMORTALWRT_VERSION}/rootfs.tar.gz /
 
 # Stage 2: customize on scratch (=build arch) so opkg below runs aarch64 binaries under QEMU
 FROM scratch AS customizer
@@ -32,7 +34,7 @@ opkg update
 # firewall4 is kept(Required nf_tables in kernel)
 opkg install coreutils-base64 kmod-macvlan iptables-nft
 opkg install kmod-tun kmod-inet-diag kmod-nft-tproxy kmod-nf-tproxy ucode-mod-digest ip-full
-opkg install bash nano
+opkg install bash nano vim
 
 # Android AID groups: root needs these or the kernel blocks AF_INET sockets
 grep -q '^aid_inet:'      /etc/group || echo 'aid_inet:x:3003:root'      >> /etc/group
@@ -41,6 +43,11 @@ grep -q '^aid_net_admin:' /etc/group || echo 'aid_net_admin:x:3005:root' >> /etc
 
 opkg install shadow shadow-utils
 usermod -a -G aid_inet,aid_net_raw,aid_net_admin root || true
+
+# Argon Theme
+opkg install luci-theme-argon
+uci set luci.main.mediaurlbase='/luci-static/argon'
+uci commit luci
 
 # ---------------------------------------------------------------------------
 # Network: single macvlan uplink, static IP on the upstream LAN.

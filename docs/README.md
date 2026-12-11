@@ -2,7 +2,7 @@
 
 本项目的rootfs可用于在Android系统利用DroidSpaces的macvlan网络部署局域网旁路网关
 
-支持OpenWrt和ImmortalWrt(ImmortalWrt在Docker Hub的镜像架构标注有误，暂无法拉取构建)
+支持OpenWrt和ImmortalWrt
 
 ![](./panel.PNG)
 
@@ -34,7 +34,8 @@
 ## 镜像来源
 
 - [openwrt/rootfs](https://hub.docker.com/r/openwrt/rootfs/tags)
-- [immortalwrt/rootfs](https://hub.docker.com/r/immortalwrt/rootfs/tags)
+- ~~[immortalwrt/rootfs](https://hub.docker.com/r/immortalwrt/rootfs/tags)~~ (ImmortalWrt在Docker Hub的镜像架构标注有误无法拉取，改为使用本地rootfs)
+- [immortalwrt.org](https://downloads.immortalwrt.org/releases/)
 
 ## Credits
 

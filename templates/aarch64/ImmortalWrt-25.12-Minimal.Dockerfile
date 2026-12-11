@@ -15,9 +15,10 @@
 
 ARG IMMORTALWRT_VERSION=25.12-SNAPSHOT
 
-# Stage 1: official ImmortalWrt ARM64 rootfs as a file source.
-# Check available tags: https://hub.docker.com/r/immortalwrt/rootfs/tags
-FROM --platform=linux/aarch64_generic immortalwrt/rootfs:armsr-armv8-${IMMORTALWRT_VERSION} AS iwrt
+# Stage 1: include official ARM64 rootfs
+FROM scratch AS iwrt
+ARG IMMORTALWRT_VERSION
+ADD rootfs/immortalwrt/${IMMORTALWRT_VERSION}/rootfs.tar.gz /
 
 # Stage 2: customize on scratch (=build arch) so apk below runs aarch64 binaries under QEMU
 FROM scratch AS customizer
@@ -33,7 +34,7 @@ apk update
 # firewall4 is kept(Required nf_tables in kernel)
 apk add coreutils-base64 kmod-macvlan iptables-nft
 apk add kmod-tun kmod-inet-diag kmod-nft-tproxy kmod-nf-tproxy ucode-mod-digest ip-full
-apk add bash nano
+apk add bash nano vim
 
 # Android AID groups: root needs these or the kernel blocks AF_INET sockets
 grep -q '^aid_inet:'      /etc/group || echo 'aid_inet:x:3003:root'      >> /etc/group
@@ -42,6 +43,11 @@ grep -q '^aid_net_admin:' /etc/group || echo 'aid_net_admin:x:3005:root' >> /etc
 
 apk add shadow shadow-utils
 usermod -a -G aid_inet,aid_net_raw,aid_net_admin root || true
+
+# Argon Theme
+apk add luci-theme-argon
+uci set luci.main.mediaurlbase='/luci-static/argon'
+uci commit luci
 
 # ---------------------------------------------------------------------------
 # Network: single macvlan uplink, static IP on the upstream LAN.

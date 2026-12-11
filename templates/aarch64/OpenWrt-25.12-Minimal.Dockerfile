@@ -33,7 +33,7 @@ apk update
 # firewall4 is kept(Required nf_tables in kernel)
 apk add coreutils-base64 kmod-macvlan iptables-nft
 apk add kmod-tun kmod-inet-diag kmod-nft-tproxy kmod-nf-tproxy ucode-mod-digest ip-full
-apk add bash nano
+apk add bash nano vim
 
 # Android AID groups: root needs these or the kernel blocks AF_INET sockets
 grep -q '^aid_inet:'      /etc/group || echo 'aid_inet:x:3003:root'      >> /etc/group

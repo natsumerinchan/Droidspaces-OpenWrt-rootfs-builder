@@ -19,7 +19,7 @@
 
 - 设备已解BL锁+已Root
 - 安装[DroidSpaces](https://github.com/ravindu644/Droidspaces-OSS/releases)
-- 内核开启DroidSpaces要求项以及nftables相关配置
+- 内核开启DroidSpaces要求项以及nftables相关配置(22.03起openwrt默认使用firewall4+nftables，最后一个使用默认使用firewall3+iptables的openwrt版本为21.02)
 - USB有线网卡(WIFI不支持macvlan)+有供电口的OTG转接头
 - 有足够的耐心进行调试
 
@@ -35,6 +35,7 @@
 
 - [openwrt/rootfs](https://hub.docker.com/r/openwrt/rootfs/tags)
 - ~~[immortalwrt/rootfs](https://hub.docker.com/r/immortalwrt/rootfs/tags)~~ (ImmortalWrt在Docker Hub的镜像架构标注有误无法拉取，改为使用本地rootfs)
+- [openwrt.org](https://downloads.openwrt.org/releases/)
 - [immortalwrt.org](https://downloads.immortalwrt.org/releases/)
 
 ## Credits

@@ -97,7 +97,9 @@ set dhcp.@dnsmasq[0].dhcp='disabled'
 set dhcp.lan.dhcpv6='disabled'
 set dhcp.lan.ra='server'
 set dhcp.lan.ra_default='2'
+set dhcp.lan.ra_preference='high'
 set dhcp.lan.ra_slaac='0'
+set dhcp.lan.ndp='relay'
 set dhcp.lan.ignore='1'
 commit dhcp
 DHCPEOF

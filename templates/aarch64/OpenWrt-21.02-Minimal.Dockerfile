@@ -35,7 +35,7 @@ opkg update
 
 # 21.02 uses firewall3 + iptables/ip6tables (userspace binaries & shared libs; host kernel provides modules)
 opkg install firewall iptables ip6tables iptables-mod-extra iptables-mod-tproxy iptables-mod-nat-extra ip6tables-mod-nat
-opkg install ipset ip-full coreutils-base64 ca-bundle curl
+opkg install ipset ip-full coreutils-base64 ca-bundle curl procd-ujail wget-ssl
 opkg install bash nano vim
 
 # Android AID groups: root needs these or the kernel blocks AF_INET sockets

@@ -6,11 +6,11 @@
     "description": "Minimal ImmortalWrt 21.02 Secondary Gateway for Droidspaces macvlan mode, with IPv6 proxying. Joins the upstream LAN as a peer (static IP). DHCPv4/DHCPv6 disabled; RA enabled with ra_default=2 so the Secondary Gateway advertises itself as the IPv6 default gateway while clients keep their main-router SLAAC addresses. IPv6 is forwarded, not NAT'd. FW3 + iptables. No debugfs mount.",
     "architecture": "aarch64",
     "file": "ImmortalWrt-21.02-Minimal",
-    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261215-030553/ImmortalWrt-21.02-Minimal-Droidspaces-rootfs-aarch64-20261215-v20261215-030553.tar.xz",
-    "sha256": "ab4dcd901908a5b789275a4f62c9d68e6c1a2b336718641aa2777903dabf47e2",
-    "size_bytes": 6653624,
-    "version": "v20261215-030553",
-    "build_date": "20261215"
+    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261217-083131/ImmortalWrt-21.02-Minimal-Droidspaces-rootfs-aarch64-20261217-v20261217-083131.tar.xz",
+    "sha256": "f8c277531677bd2e600fd7dafa990b5a736855784d8b5fbca7e28a1201eea558",
+    "size_bytes": 6695832,
+    "version": "v20261217-083131",
+    "build_date": "20261217"
   },
   {
     "author": "Droidspaces developers",
@@ -19,11 +19,11 @@
     "description": "Minimal ImmortalWrt 23.05 Secondary Gateway for Droidspaces macvlan mode, with IPv6 proxying. Joins the upstream LAN as a peer (static 192.168.1.10). DHCPv4/DHCPv6 disabled; RA enabled with ra_default=2 so the Secondary Gateway advertises itself as the IPv6 default gateway while clients keep their main-router SLAAC addresses. IPv6 is forwarded, not NAT'd. FW4 + Nftables. No debugfs mount.",
     "architecture": "aarch64",
     "file": "ImmortalWrt-23.05-Minimal",
-    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261215-030553/ImmortalWrt-23.05-Minimal-Droidspaces-rootfs-aarch64-20261215-v20261215-030553.tar.xz",
-    "sha256": "41c0d1420d8bf5c24080a30e937a8fa99ed3baf51f07c720180d218b2c6dc1af",
-    "size_bytes": 7438984,
-    "version": "v20261215-030553",
-    "build_date": "20261215"
+    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261217-083131/ImmortalWrt-23.05-Minimal-Droidspaces-rootfs-aarch64-20261217-v20261217-083131.tar.xz",
+    "sha256": "6dbb1f960f82392995c94eec723c062fc79ea4ced763ad00b6e1dd70d674e4a4",
+    "size_bytes": 7440548,
+    "version": "v20261217-083131",
+    "build_date": "20261217"
   },
   {
     "author": "Droidspaces developers",
@@ -32,11 +32,11 @@
     "description": "Minimal ImmortalWrt 24.10 Secondary Gateway for Droidspaces macvlan mode, with IPv6 proxying. Joins the upstream LAN as a peer (static 192.168.1.10). DHCPv4/DHCPv6 disabled; RA enabled with ra_default=2 so the Secondary Gateway advertises itself as the IPv6 default gateway while clients keep their main-router SLAAC addresses. IPv6 is forwarded, not NAT'd. FW4 + Nftables. No debugfs mount.",
     "architecture": "aarch64",
     "file": "ImmortalWrt-24.10-Minimal",
-    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261215-030553/ImmortalWrt-24.10-Minimal-Droidspaces-rootfs-aarch64-20261215-v20261215-030553.tar.xz",
-    "sha256": "eec369d104c8a572a07f700fe49bbb6bba8d66fb78dfdbf32b2d57932f19f0f9",
-    "size_bytes": 7834860,
-    "version": "v20261215-030553",
-    "build_date": "20261215"
+    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261217-083131/ImmortalWrt-24.10-Minimal-Droidspaces-rootfs-aarch64-20261217-v20261217-083131.tar.xz",
+    "sha256": "11ea1a8a19c7db64e63bd6b7a4668294f528ccf5feaa076ff72d34aa562dc254",
+    "size_bytes": 7836860,
+    "version": "v20261217-083131",
+    "build_date": "20261217"
   },
   {
     "author": "Droidspaces developers",
@@ -45,11 +45,11 @@
     "description": "Minimal ImmortalWrt 25.12 Secondary Gateway for Droidspaces macvlan mode, with IPv6 proxying. Joins the upstream LAN as a peer (static 192.168.1.10). DHCPv4/DHCPv6 disabled; RA enabled with ra_default=2 so the Secondary Gateway advertises itself as the IPv6 default gateway while clients keep their main-router SLAAC addresses. IPv6 is forwarded, not NAT'd. FW4 + Nftables. No debugfs mount.",
     "architecture": "aarch64",
     "file": "ImmortalWrt-25.12-Minimal",
-    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261215-030553/ImmortalWrt-25.12-Minimal-Droidspaces-rootfs-aarch64-20261215-v20261215-030553.tar.xz",
-    "sha256": "c9c27c7328b6e9e197f47af4a898194ebdd9a59a30dbaacccdcd603b0706b76d",
-    "size_bytes": 7973496,
-    "version": "v20261215-030553",
-    "build_date": "20261215"
+    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261217-083131/ImmortalWrt-25.12-Minimal-Droidspaces-rootfs-aarch64-20261217-v20261217-083131.tar.xz",
+    "sha256": "171cbd2b1e7102df02f9e6f94f81ed666984ae9fc544d291a7acc4fb14fb01a5",
+    "size_bytes": 7972932,
+    "version": "v20261217-083131",
+    "build_date": "20261217"
   },
   {
     "author": "Droidspaces developers",
@@ -58,11 +58,11 @@
     "description": "Minimal OpenWrt 21.02 Secondary Gateway for Droidspaces macvlan mode, with IPv6 proxying. Joins the upstream LAN as a peer (static IP). DHCPv4/DHCPv6 disabled; RA enabled with ra_default=2 so the Secondary Gateway advertises itself as the IPv6 default gateway while clients keep their main-router SLAAC addresses. IPv6 is forwarded, not NAT'd. FW3 + iptables. No debugfs mount.",
     "architecture": "aarch64",
     "file": "OpenWrt-21.02-Minimal",
-    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261215-030553/OpenWrt-21.02-Minimal-Droidspaces-rootfs-aarch64-20261215-v20261215-030553.tar.xz",
-    "sha256": "706271beb1cfadaa262a03392aee34b31cdcd821b3044cdf16a1752bea7b2974",
-    "size_bytes": 4610788,
-    "version": "v20261215-030553",
-    "build_date": "20261215"
+    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261217-083131/OpenWrt-21.02-Minimal-Droidspaces-rootfs-aarch64-20261217-v20261217-083131.tar.xz",
+    "sha256": "253d67a461630f2d5ec7345620396f56dd007bfc49512e2b11744c851beb1c4c",
+    "size_bytes": 5798560,
+    "version": "v20261217-083131",
+    "build_date": "20261217"
   },
   {
     "author": "Droidspaces developers",
@@ -71,11 +71,11 @@
     "description": "Minimal OpenWrt 22.03 Secondary Gateway for Droidspaces macvlan mode, with IPv6 proxying. Joins the upstream LAN as a peer (static 192.168.1.10). DHCPv4/DHCPv6 disabled; RA enabled with ra_default=2 so the Secondary Gateway advertises itself as the IPv6 default gateway while clients keep their main-router SLAAC addresses. IPv6 is forwarded, not NAT'd. FW4 + Nftables. No debugfs mount.",
     "architecture": "aarch64",
     "file": "OpenWrt-22.03-Minimal",
-    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261215-030553/OpenWrt-22.03-Minimal-Droidspaces-rootfs-aarch64-20261215-v20261215-030553.tar.xz",
-    "sha256": "d26e396a168c5938708082124466e89148b28e9409eb1195fa31efeb83827835",
-    "size_bytes": 4917496,
-    "version": "v20261215-030553",
-    "build_date": "20261215"
+    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261217-083131/OpenWrt-22.03-Minimal-Droidspaces-rootfs-aarch64-20261217-v20261217-083131.tar.xz",
+    "sha256": "56269353b69d54fa79940cb8befe15a7d54d397f00805da5588dd4a469071f3d",
+    "size_bytes": 4919468,
+    "version": "v20261217-083131",
+    "build_date": "20261217"
   },
   {
     "author": "Droidspaces developers",
@@ -84,11 +84,11 @@
     "description": "Minimal OpenWrt 23.05 Secondary Gateway for Droidspaces macvlan mode, with IPv6 proxying. Joins the upstream LAN as a peer (static 192.168.1.10). DHCPv4/DHCPv6 disabled; RA enabled with ra_default=2 so the Secondary Gateway advertises itself as the IPv6 default gateway while clients keep their main-router SLAAC addresses. IPv6 is forwarded, not NAT'd. FW4 + Nftables. No debugfs mount.",
     "architecture": "aarch64",
     "file": "OpenWrt-23.05-Minimal",
-    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261215-030553/OpenWrt-23.05-Minimal-Droidspaces-rootfs-aarch64-20261215-v20261215-030553.tar.xz",
-    "sha256": "658d0b933ce3a9a3f601c2ba6c462b2e561bb8837e1b5f7cf862e10a0421210c",
-    "size_bytes": 4816980,
-    "version": "v20261215-030553",
-    "build_date": "20261215"
+    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261217-083131/OpenWrt-23.05-Minimal-Droidspaces-rootfs-aarch64-20261217-v20261217-083131.tar.xz",
+    "sha256": "0c5915df84e9c3826dfb980103d714d5a83b82d42ec861eb05baf28dc17136bf",
+    "size_bytes": 4817060,
+    "version": "v20261217-083131",
+    "build_date": "20261217"
   },
   {
     "author": "Droidspaces developers",
@@ -97,11 +97,11 @@
     "description": "Minimal OpenWrt 24.10 Secondary Gateway for Droidspaces macvlan mode, with IPv6 proxying. Joins the upstream LAN as a peer (static 192.168.1.10). DHCPv4/DHCPv6 disabled; RA enabled with ra_default=2 so the Secondary Gateway advertises itself as the IPv6 default gateway while clients keep their main-router SLAAC addresses. IPv6 is forwarded, not NAT'd. FW4 + Nftables. No debugfs mount.",
     "architecture": "aarch64",
     "file": "OpenWrt-24.10-Minimal",
-    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261215-030553/OpenWrt-24.10-Minimal-Droidspaces-rootfs-aarch64-20261215-v20261215-030553.tar.xz",
-    "sha256": "9d4bec05723572ab0ef303bfaeda8c15ac5164fd3f34a94bc05ac18a78020ed1",
-    "size_bytes": 5094456,
-    "version": "v20261215-030553",
-    "build_date": "20261215"
+    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261217-083131/OpenWrt-24.10-Minimal-Droidspaces-rootfs-aarch64-20261217-v20261217-083131.tar.xz",
+    "sha256": "d1cafee9d66e16132c72fddf01e0d7782201ef14186dc33081ca61f1603a3576",
+    "size_bytes": 5096516,
+    "version": "v20261217-083131",
+    "build_date": "20261217"
   },
   {
     "author": "Droidspaces developers",
@@ -110,10 +110,10 @@
     "description": "Minimal OpenWrt 25.12 Secondary Gateway for Droidspaces macvlan mode, with IPv6 proxying. Joins the upstream LAN as a peer (static 192.168.1.10). DHCPv4/DHCPv6 disabled; RA enabled with ra_default=2 so the Secondary Gateway advertises itself as the IPv6 default gateway while clients keep their main-router SLAAC addresses. IPv6 is forwarded, not NAT'd. FW4 + Nftables. No debugfs mount.",
     "architecture": "aarch64",
     "file": "OpenWrt-25.12-Minimal",
-    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261215-030553/OpenWrt-25.12-Minimal-Droidspaces-rootfs-aarch64-20261215-v20261215-030553.tar.xz",
-    "sha256": "af0123b6b8d9cf9c6ee8ebf4c93c2f7cc262e98b8f216b15c69ca49faaafbaaf",
-    "size_bytes": 6403204,
-    "version": "v20261215-030553",
-    "build_date": "20261215"
+    "download_url": "https://github.com/natsumerinchan/Droidspaces-OpenWrt-rootfs-builder/releases/download/v20261217-083131/OpenWrt-25.12-Minimal-Droidspaces-rootfs-aarch64-20261217-v20261217-083131.tar.xz",
+    "sha256": "93af5804b201ca47101d755b2173edb3ae8a4befa2f5986d12786f64b899665d",
+    "size_bytes": 6403936,
+    "version": "v20261217-083131",
+    "build_date": "20261217"
   }
 ]
